@@ -22,13 +22,21 @@ The `interpret(playoutResult)` method should return a numeric reward based on th
 
 **Note: The built-in defaults should suffice for most simple games. These customizations are optional, but important if you wish to adapt to a wider range of skill levels or implement distinct AI play styles.**
 
-In addition to `heuristic()` and `interpret(playoutResult)`, the evaluation cycle is controlled by these `static methods`, each of which can be either left alone or overridden by a custom implementation.
+In addition to `heuristic()` and `interpret(playoutResult)`, the evaluation cycle is controlled by these `static methods`, each of which can be either left alone, overridden by a custom implementation, or set to a [prefab](Class-Listings#User-Configurable-Actions-and-Prefabs).
 
 | Method | Return Type | Description |
 | --- | --- | --- |
 | `expand()` | `Move[]` | Return an array of moves to explore from the current internal state (`state`). Default behaviour: Expand all moves returned by `state.getMoves()` in order. |
 | `polarity(player)` | Truthy, falsy or `undefined` | Return whether `player` is maximizing (truthy), minimizing (falsy) or randomizing (`undefined`). Default behaviour: Return `player` as-is. |
 | `presample()` | `[Move, real][]` | Return an array of move-probability array tuples from the current state (`state`). Default behaviour: Run `state.getRandom()` as many times as `settings.presampleN` (defaults to `MM_DEFAULT_PRESAMPLE_N`) and tally them, then normalize the weights according to each outcome's proportion of the tallies. |
+
+**Prefab example:** Override `expand()` with the `expandFrac()` prefab.
+```
+function WeakenedPlayMmTree(_state, _maxDepth) : MmTree(_state, _maxDepth) constructor {
+    static expand = expandFrac;
+    settings.expandFrac = 0.5;
+}
+```
 
 ## Example
 
