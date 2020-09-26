@@ -11,3 +11,4 @@ Welcome to the GMTactician Minimax Devkit wiki!
 
 - [Class Listings](Class-Listings)
 - [Wikipedia Article on Minimax](https://en.wikipedia.org/wiki/Minimax)
+- [Wikipedia Article on Expecti-Minimax](https://en.wikipedia.org/wiki/Expectiminimax)
