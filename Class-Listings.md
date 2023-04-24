@@ -5,8 +5,8 @@
 ### Basic Properties
 | Field | Type | Description |
 | --- | --- | --- |
-| `maxDepth` | `int` | The maximum depth of the tree. |
-| `root` | `MmNode` | The current root node. |
+| `maxDepth` | `real` | The maximum depth of the tree. |
+| `root` | `Struct.MmNode` | The current root node. |
 | `rootMemo` | `Memo` | A checkpoint for the internal state's original layout. |
 | `state` | `State` | The internal game state of the tree. |
 
@@ -14,23 +14,23 @@
 | Field | Type | Description |
 | --- | --- | --- |
 | `alpha` | `real` | The alpha value of the current node (for alpha-beta pruning) |
-| `availableMoves` | `Move[]` | Array of moves available from the current state. |
+| `availableMoves` | `Array<Move>` | Array of moves available from the current state. |
 | `beta` | `real` | The beta value of the current node (for alpha-beta pruning) |
-| `currentChildNum` | `int` | The index number in `availableMoves` that the current node is evaluating. |
-| `currentDepth` | `int` | The current traversal depth. |
-| `currentNode` | `MmNode` | The current node being considered. |
+| `currentChildNum` | `real` | The index number in `availableMoves` that the current node is evaluating. |
+| `currentDepth` | `real` | The current traversal depth. |
+| `currentNode` | `Struct.MmNode` | The current node being considered. |
 | `isFinal` | `bool` | Whether the internal game state is in a final state. |
 | `progressTotal` | `real` | The fraction (0-1) of the current node's children that has been evaluated. |
 | `progressWeight` | `real` | The current node's share of the parent node's evaluation progress. |
 | `ready` | `bool` | Whether this tree is completely expanded. |
-| `stack` | `MmStackFrame[]` | The tree traversal stack. |
+| `stack` | `Array<Struct.MmStackFrame>` | The tree traversal stack. |
 | `stackdir` | `bool` | Whether the current traversal is heading downwards (true) or upwards (false). |
-| `stackPointer` | `int` | Position of the top of the traversal stack. |
+| `stackPointer` | `real` | Position of the top of the traversal stack. |
 
 ## Evaluation
 
 - `evaluate()`: Evaluate this Minimax Tree up to the preset maximum depth.
-- `evaluateInBackground(<callback>)`: Evaluate this Minimax tree in the background. Return the instance ID of the daemon.
+- `evaluateInBackground([callback])`: Evaluate this Minimax tree in the background. Return the instance ID of the daemon.
 - `evaluateStart()`: Reset the Minimax Tree's evaluation state.
 - `evaluateTick()`: Evaluate one tick of the expansion process, and return whether the process is done.
 - `getProgress()`: Return the evaluation progress of this tree, from 0 to 1.
@@ -38,9 +38,9 @@
 ## Picking Moves
 
 - `getBestMove()`: Return the move that the Minimax tree thinks is the best (highest score if max is to play, lowest score if min is to play).
-- `getBestMoveSequence(<n>)`: Return an array of moves that the Minimax tree believes is optimal for all players.
-- `getRankedMoves(<n>)`: Return an array of moves, ranked top-to-bottom by how good the Minimax tree thinks it is.
-- `getRankedMovesVerbose(<n>)`: Return a 2D array of moves and associated properties; each row is `[move, score]`.
+- `getBestMoveSequence([n])`: Return an array of up to `n` moves that the Minimax tree believes is optimal for all players. Default: Go as far as the tree has evaluated.
+- `getRankedMoves([n])`: Return an array of up to `n` candidate next moves, ranked top-to-bottom by how good the Minimax tree thinks it is. Default: Return all evaluated candidate next moves.
+- `getRankedMovesVerbose([n])`: Return a 2D array of up to `n` candidate next moves and associated properties; each row is `[move, score]`. Default: Return information on all evaluated candidate next moves.
 
 ## User-Configurable Actions and Prefabs
 
@@ -55,7 +55,7 @@
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `children` | `MmNode[]` | Array of children nodes. |
+| `children` | `Array<Struct.MmNode>` | Array of children nodes. |
 | `move` | `Move` | The move that this node represents. |
 | `polarity` | Truthy, falsy or `undefined` | Whether this is a minimizing node (falsy), maximizing node (truthy) or random node (`undefined`). |
 | `value` | `real` | Score value of the node. |
@@ -67,11 +67,11 @@
 | --- | --- | --- |
 | `alpha` | `real` | The alpha value of the current node (for alpha-beta pruning) |
 | `beta` | `real` | The beta value of the current node (for alpha-beta pruning) |
-| `currentChildNum` | `int` | The index number in `availableMoves` that the current node is evaluating. |
-| `currentDepth` | `int` | The current traversal depth. |
+| `currentChildNum` | `real` | The index number in `availableMoves` that the current node is evaluating. |
+| `currentDepth` | `real` | The current traversal depth. |
 | `memo` | `Memo` | State checkpoint to revert to for this node. |
-| `moves` | `Move[]` | Array of moves available from the current state. |
-| `node` | `MmNode` | The current node being evaluated. |
+| `moves` | `Array<Move>` | Array of moves available from the current state. |
+| `node` | `Struct.MmNode` | The current node being evaluated. |
 | `progressTotal` | `real` | The fraction (0-1) of the current node's children that has been evaluated. |
 | `progressWeight` | `real` | The current node's share of the parent node's evaluation progress. |
 
@@ -80,10 +80,10 @@
 | Field | Type | Description |
 | --- | --- | --- |
 | `bestMove` | `Move` or `undefined` | The move that this daemon thinks is the best, if available. |
-| `callback` | `method` or `undefined` | A method taking a single `Move` that should be run when evaluation is complete. If defined, self-destruct on completion unless it returns true. |
+| `callback` | `function` or `undefined` | A method taking a single `Move` that should be run when evaluation is complete. If defined, self-destruct on completion unless it returns true. |
 | `congestionFactor` | `real` | If `fps_real` (native) or `fps` (HTML5) falls below this times `room_speed`, the Minimax Daemon will enter congestion control. |
 | `congestionCut` | `real` | The fraction of the current ticks per step rate to cut while in congestion control. Should be strictly between 0 and 1. |
 | `progress` | `real` | Evaluation progress in 0-1 range (0=just started, 1=done). |
 | `ready` | `bool` | Whether this daemon is done evaluating the tree. |
-| `slowStartIncrement` | `int` | The increase in the current ticks per step rate while out of congestion control. |
-| `tree` | `MmTree` | The tree being evaluated. |
+| `slowStartIncrement` | `real` | The increase in the current ticks per step rate while out of congestion control. |
+| `tree` | `Struct.MmTree` | The tree being evaluated. |
