@@ -26,9 +26,9 @@ In addition to `heuristic()` and `interpret(playoutResult)`, the evaluation cycl
 
 | Method | Return Type | Description |
 | --- | --- | --- |
-| `expand()` | `Move[]` | Return an array of moves to explore from the current internal state (`state`). Default behaviour: Expand all moves returned by `state.getMoves()` in order. |
+| `expand()` | `Array<Move>` | Return an array of moves to explore from the current internal state (`state`). Default behaviour: Expand all moves returned by `state.getMoves()` in order. |
 | `polarity(player)` | Truthy, falsy or `undefined` | Return whether `player` is maximizing (truthy), minimizing (falsy) or randomizing (`undefined`). Default behaviour: Return `player` as-is. |
-| `presample()` | `[Move, real][]` | Return an array of move-probability array tuples from the current state (`state`). Default behaviour: Run `state.getRandom()` as many times as `settings.presampleN` (defaults to `MM_DEFAULT_PRESAMPLE_N`) and tally them, then normalize the weights according to each outcome's proportion of the tallies. |
+| `presample()` | `Array<Array<Move,real>>` | Return an array of move-probability array tuples from the current state (`state`). Default behaviour: Run `state.getRandom()` as many times as `settings.presampleN` (defaults to `MM_DEFAULT_PRESAMPLE_N`) and tally them, then normalize the weights according to each outcome's proportion of the tallies. |
 
 **Prefab example:** Override `expand()` with the `expandFrac()` prefab.
 ```
