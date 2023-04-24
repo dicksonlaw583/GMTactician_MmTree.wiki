@@ -47,8 +47,8 @@ This mode is best suited for user-facing applications.
 After evaluation is done, you can use any of these functions to get the Minimax tree's opinion on what move is best.
 
 - `getBestMove()`: Return the move that the Minimax tree thinks is the best (highest score if max is to play, lowest score if min is to play).
-- `getBestMoveSequence(<n>)`: Return an array of moves that the Minimax tree believes is optimal for all players.
-- `getRankedMoves(<n>)`: Return an array of moves, ranked top-to-bottom by how good the Minimax tree thinks it is.
-- `getRankedMovesVerbose(<n>)`: Return a 2D array of moves and associated properties; each row is `[<move>, <score>]`.
+- `getBestMoveSequence([n])`: Return an array of up to `n` moves that the Minimax tree believes is optimal for all players. Default: Go as far as the tree has evaluated.
+- `getRankedMoves([n])`: Return an array of up to `n` candidate next moves, ranked top-to-bottom by how good the Minimax tree thinks it is. Default: Return all evaluated candidate next moves.
+- `getRankedMovesVerbose([n])`: Return a 2D array of up to `n` candidate next moves and associated properties; each row is `[move, score]`. Default: Return information on all evaluated candidate next moves.
 
 Asynchronous mode also allows you to use a callback to automatically get the result of `getBestMove()`.
